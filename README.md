@@ -105,7 +105,7 @@ Five-year programmes: Civil, Electrical and Computer, Hydraulic and Water Resour
 
 ## Environment variables
 
-Copy [`.env.example`](.env.example) for a documented template. The application reads environment variables at runtime; never commit `.env`.
+Copy [`.env.example`](.env.example) for local development or [`.env.render.example`](.env.render.example) for a manually created Render service. The application reads environment variables at runtime; never commit `.env`.
 
 ### Core
 
@@ -131,7 +131,7 @@ Copy [`.env.example`](.env.example) for a documented template. The application r
 
 | Variable | Purpose |
 |---|---|
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Password-reset delivery. Without `SMTP_HOST`, reset links are only written to the server log. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Password-reset delivery. In production, without `SMTP_HOST` or `SMS_WEBHOOK_URL`, reset requests return `503`. Reset URLs are never logged. |
 | `SMS_WEBHOOK_URL` | Optional SMS recovery webhook. |
 | `TRUSTED_PROXY_IPS` | Comma-separated proxy addresses/ranges, or `*`. Required for rate-limit identity behind a proxy; Render uses `*`. |
 | `CORS_ALLOWED_ORIGINS` | Comma-separated additional origins for cross-origin API clients. Same-origin is always allowed. |
@@ -167,6 +167,8 @@ Prisma uses SQLite, and private photos/documents are written to disk. Render's f
 4. Wait for the build and first boot. The start command applies migrations, seeds the catalogue, and starts Next.js.
 5. Open the service URL. Confirm `https://<service>.onrender.com/api/health` returns `{"status":"ok","database":"up",...}`.
 6. Sign in with a demo account.
+
+> Deploying from `render.yaml` requires no manual environment entry: the Blueprint generates the secrets and sets the disk paths. If you create the web service manually, attach a 1 GB disk at `/var/data` first, then paste the values from [`.env.render.example`](.env.render.example).
 
 The first deployment seeds the full demo dataset because `ALLOW_DEMO_SEED=true` in `render.yaml`. **Do not enter real student data until you complete the hardening steps below.**
 
