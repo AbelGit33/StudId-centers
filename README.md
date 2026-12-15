@@ -151,6 +151,8 @@ The seed always creates roles, the academic catalogue, and settings. In producti
 
 ## Deploy to Render
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AbelGit33/StudId-centers)
+
 The repository includes a [Render Blueprint](render.yaml) tuned for this app.
 
 ### Why a paid service and a disk?
@@ -159,8 +161,8 @@ Prisma uses SQLite, and private photos/documents are written to disk. Render's f
 
 ### Steps
 
-1. Push this project to a GitHub or GitLab repository. (This workspace is currently not a Git repository; initialize one first if needed.)
-2. In Render, choose **New → Blueprint**, select the repository, and apply the detected `render.yaml`.
+1. Open the [repository](https://github.com/AbelGit33/StudId-centers) and sign in to Render with access to it. Use a fork if you want to keep deployment changes separate.
+2. Click **Deploy to Render** above, or in Render choose **New → Blueprint**, select the repository, and apply the detected `render.yaml`.
 3. Review the service: `inu-id`, Node runtime, Frankfurt region, `/api/health` health check, and the `inu-id-data` disk.
 4. Wait for the build and first boot. The start command applies migrations, seeds the catalogue, and starts Next.js.
 5. Open the service URL. Confirm `https://<service>.onrender.com/api/health` returns `{"status":"ok","database":"up",...}`.
