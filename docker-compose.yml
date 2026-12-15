@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-inu_id}
+    networks:
+      - inu-private
+    volumes:
+      - inu-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-inu} -d ${POSTGRES_DB:-inu_id}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "file:/app/data/dev.db"
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in .env}
+      VERIFICATION_SECRET: ${VERIFICATION_SECRET:-}
+      PHOTO_SIGNING_SECRET: ${PHOTO_SIGNING_SECRET:-}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      ALLOW_DEMO_SEED: ${ALLOW_DEMO_SEED:-true}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - inu-app-data:/app/data
+      - inu-private-photos:/app/private-photos
+      - inu-private-documents:/app/private-documents
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - inu-private
+
+networks:
+  inu-private:
+    internal: false
+
+volumes:
+  inu-postgres-data:
+  inu-app-data:
+  inu-private-photos:
+  inu-private-documents:

@@ -1,0 +1,142 @@
+{
+  "common": {
+    "learnMore": "Learn more"
+  },
+  "nav": {
+    "ariaLabel": "Main navigation",
+    "home": "Home",
+    "about": "About",
+    "latest": "Latest",
+    "academics": "Academics",
+    "services": "Services",
+    "contact": "Contact",
+    "switchToAmharic": "Switch language to Amharic",
+    "switchToEnglish": "Switch language to English",
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "skipToContent": "Skip to content",
+    "menus": {
+      "about": [
+        { "title": "Our university", "description": "Discover the values and vision that guide Injibara University.", "href": "#about" },
+        { "title": "How it works", "description": "A simple guide to the INU ID experience.", "href": "#how-it-works" },
+        { "title": "Our location", "description": "Find us in the beautiful Awi Zone of Ethiopia.", "href": "#contact" }
+      ],
+      "latest": [
+        { "title": "Announcements", "description": "Updates from the university community.", "href": "#latest" },
+        { "title": "Campus life", "description": "Explore learning and life at INU.", "href": "#latest" },
+        { "title": "News & events", "description": "Stay connected with what's happening.", "href": "#latest" }
+      ],
+      "services": [
+        { "title": "Student registration", "description": "Get started with your university ID.", "href": "#services" },
+        { "title": "Photo studio", "description": "Prepare a photo for your university identity.", "href": "#services" },
+        { "title": "QR verification", "description": "Learn about secure ID verification.", "href": "#services" }
+      ]
+    }
+  },
+  "hero": {
+    "sliderLabel": "Injibara University highlights",
+    "eyebrow": "Injibara University · Student ID",
+    "headline": "Explore your creative potential!",
+    "slideDescriptions": [
+      "A welcoming place to learn, grow and shape the future. Discover a simpler way to connect with your university identity.",
+      "Meet a community where every idea can grow into something meaningful. Find your place in the Injibara University story.",
+      "Learn with purpose, build lasting connections and shape what comes next—with your university community beside you."
+    ],
+    "getStarted": "Get started",
+    "verify": "Verify an ID",
+    "scroll": "Discover the INU ID experience",
+    "previousSlide": "Show previous slide",
+    "nextSlide": "Show next slide",
+    "chooseSlide": "Choose a hero slide",
+    "slide": "Show slide",
+    "pauseSlider": "Pause automatic slides",
+    "playSlider": "Play automatic slides"
+  },
+  "services": {
+    "items": [
+      { "title": "Student Registration", "description": "Start your university ID journey with a clear, guided registration experience." },
+      { "title": "Photo Studio", "description": "Capture and prepare a professional photo for your university identity." },
+      { "title": "3D ID Card", "description": "Preview a modern university ID designed for your campus life." },
+      { "title": "QR Verification", "description": "Check an ID with a quick, convenient QR verification experience." }
+    ]
+  },
+  "about": {
+    "eyebrow": "Made for your university journey",
+    "title": "Your campus community, closer than ever.",
+    "description": "INU ID brings the essential moments of university identity into one thoughtful digital experience—built around the people and potential of Injibara University.",
+    "highlights": ["Simple to use", "Designed for students", "Connected to campus"],
+    "exploreColleges": "Explore our colleges",
+    "imageAlt": "Injibara University Hall auditorium",
+    "quoteLabel": "A place to learn and lead",
+    "quote": "Knowledge, community and possibility—growing together.",
+    "locationLabel": "Rooted in",
+    "location": "Injibara, Ethiopia"
+  },
+  "process": {
+    "eyebrow": "Your ID, made simple",
+    "title": "How it works",
+    "description": "A few thoughtful steps take you from getting started to a verified university identity.",
+    "steps": [
+      { "title": "Register", "description": "Begin with your university details and create your student ID profile." },
+      { "title": "Add your photo", "description": "Capture or upload a clear photo for your university identity." },
+      { "title": "Preview your ID", "description": "Review your digital card and make sure everything looks right." },
+      { "title": "Verify with QR", "description": "Use the QR verification experience to check an ID with confidence." }
+    ]
+  },
+  "stats": {
+    "ariaLabel": "Injibara University at a glance",
+    "labels": ["Colleges", "Academic programmes", "University community", "Digital access"],
+    "placeholderNote": "College and programme counts reflect the official 2026 academic catalogue."
+  },
+  "colleges": {
+    "eyebrow": "A breadth of possibility",
+    "title": "Find your field of study.",
+    "description": "Eight colleges bring diverse disciplines together, creating room to explore, collaborate and make an impact.",
+    "items": [
+      "College of Agriculture",
+      "College of Business and Economics",
+      "College of Education and Behavioral Sciences",
+      "College of Engineering and Technology",
+      "College of Medicine and Health Sciences",
+      "College of Natural and Computational Sciences",
+      "College of Social Sciences and Humanities",
+      "School of Law"
+    ]
+  },
+  "news": {
+    "eyebrow": "From our community",
+    "title": "The latest at INU",
+    "viewAll": "View all updates",
+    "readMore": "Read announcement",
+    "placeholderNote": "Sample announcement content for Phase 1 — connect this section to verified university updates.",
+    "items": [
+      { "category": "University life", "date": "Community update", "title": "A new season of learning and possibility", "description": "Explore the people, ideas and opportunities that make the Injibara University community unique." },
+      { "category": "Student experience", "date": "Campus spotlight", "title": "Your university journey, all in one place", "description": "INU ID is designed to make it easier for students to connect with their campus identity." },
+      { "category": "Digital campus", "date": "Service update", "title": "A more connected campus experience", "description": "Discover a thoughtful digital foundation for everyday student services and university life." }
+    ]
+  },
+  "partners": {
+    "eyebrow": "Together we grow",
+    "title": "A community built on shared possibility",
+    "labels": ["Education", "Innovation", "Community", "Research"]
+  },
+  "cta": {
+    "eyebrow": "Your next step starts here",
+    "title": "Ready to get started?",
+    "description": "Begin your INU ID journey and connect with your university community.",
+    "button": "Get started"
+  },
+  "footer": {
+    "description": "A welcoming community for learning, discovery and service—rooted in Injibara, Ethiopia.",
+    "contactTitle": "Get in touch",
+    "findUs": "Find us",
+    "mapTitle": "Map showing Injibara University in Ethiopia",
+    "openMap": "Open in Google Maps",
+    "address": "40 PO Box, Injibara, Ethiopia",
+    "university": "Injibara University",
+    "rights": "All rights reserved.",
+    "credit": "Software developed by the Information and Communication Technology Executive"
+  }
+}

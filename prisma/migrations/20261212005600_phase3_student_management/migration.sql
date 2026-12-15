@@ -1,0 +1,19 @@
+ALTER TABLE "Student" ADD COLUMN "dateOfBirth" DATETIME;
+ALTER TABLE "Student" ADD COLUMN "nationality" TEXT NOT NULL DEFAULT 'Ethiopian';
+ALTER TABLE "Student" ADD COLUMN "region" TEXT;
+ALTER TABLE "Student" ADD COLUMN "zone" TEXT;
+ALTER TABLE "Student" ADD COLUMN "woreda" TEXT;
+ALTER TABLE "Student" ADD COLUMN "programLevel" TEXT NOT NULL DEFAULT 'UNDERGRADUATE';
+ALTER TABLE "Student" ADD COLUMN "studyYear" INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE "Student" ADD COLUMN "semester" INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE "Student" ADD COLUMN "admissionYear" INTEGER NOT NULL DEFAULT 2026;
+ALTER TABLE "Student" ADD COLUMN "entryType" TEXT NOT NULL DEFAULT 'REGULAR';
+ALTER TABLE "Student" ADD COLUMN "emergencyName" TEXT;
+ALTER TABLE "Student" ADD COLUMN "emergencyPhone" TEXT;
+ALTER TABLE "Student" ADD COLUMN "emergencyRelation" TEXT;
+ALTER TABLE "Student" ADD COLUMN "bloodGroup" TEXT;
+ALTER TABLE "Student" ADD COLUMN "photoStorageKey" TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS "IdCard_one_active_per_student"
+ON "IdCard"("studentId")
+WHERE "status" = 'ACTIVE' AND "deletedAt" IS NULL;

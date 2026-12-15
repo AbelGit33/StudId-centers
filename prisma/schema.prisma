@@ -1,0 +1,396 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  name        String
+  description String?
+  users       User[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  createdBy   String?
+  deletedAt   DateTime?
+
+  @@index([name])
+  @@index([deletedAt])
+}
+
+model User {
+  id                    String               @id @default(cuid())
+  email                 String?              @unique
+  studentId             String?              @unique
+  passwordHash          String
+  firstName             String
+  lastName              String
+  firstNameAm           String
+  lastNameAm            String
+  phone                 String?
+  roleId                String
+  role                  Role                 @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  collegeId             String?
+  college               College?             @relation(fields: [collegeId], references: [id], onDelete: SetNull)
+  studentProfile        Student?
+  sessions              AuthSession[]
+  photosUploaded        Photo[]              @relation("PhotoUploader")
+  photosReviewed        Photo[]              @relation("PhotoReviewer")
+  scannedRecords        ScanLog[]            @relation("ScanOperator")
+  reviewRequests        ReplacementRequest[] @relation("ReplacementReviewer")
+  requestedReplacements ReplacementRequest[] @relation("ReplacementRequester")
+  auditEntries          AuditLog[]            @relation("AuditActor")
+  notifications         Notification[]
+  verificationTokens    VerificationToken[]
+  failedLoginAttempts   Int                  @default(0)
+  lockedUntil           DateTime?
+  mustChangePassword    Boolean              @default(false)
+  lastLoginAt           DateTime?
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+  createdBy             String?
+  deletedAt             DateTime?
+
+  @@index([firstName, lastName])
+  @@index([lastName, firstName])
+  @@index([roleId, deletedAt])
+  @@index([collegeId, deletedAt])
+  @@index([lockedUntil])
+  @@index([deletedAt])
+}
+
+model College {
+  id          String       @id @default(cuid())
+  code        String       @unique
+  name        String       @unique
+  nameAm      String
+  departments Department[]
+  students    Student[]
+  users       User[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  createdBy   String?
+  deletedAt   DateTime?
+
+  @@index([name])
+  @@index([deletedAt])
+}
+
+model Department {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String
+  nameAm      String
+  collegeId   String
+  college     College   @relation(fields: [collegeId], references: [id], onDelete: Restrict)
+  programs    Program[]
+  students    Student[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  createdBy   String?
+  deletedAt   DateTime?
+
+  @@unique([collegeId, name])
+  @@index([name])
+  @@index([collegeId, deletedAt])
+  @@index([deletedAt])
+}
+
+model Program {
+  id           String     @id @default(cuid())
+  code         String     @unique
+  name          String
+  nameAm        String
+  durationYears Int        @default(4)
+  departmentId  String
+  department    Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  students      Student[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  createdBy    String?
+  deletedAt    DateTime?
+
+  @@unique([departmentId, name])
+  @@index([name])
+  @@index([departmentId, deletedAt])
+  @@index([deletedAt])
+}
+
+model Student {
+  id             String                @id @default(cuid())
+  studentNumber  String                @unique
+  firstName      String
+  middleName     String
+  lastName       String
+  firstNameAm    String
+  middleNameAm   String
+  lastNameAm     String
+  gender         String
+  dateOfBirth    DateTime?
+  nationality    String                @default("Ethiopian")
+  email          String?               @unique
+  phone          String?
+  region         String?
+  zone           String?
+  woreda         String?
+  programLevel   String                @default("UNDERGRADUATE")
+  studyYear      Int                   @default(1)
+  semester       Int                   @default(1)
+  admissionYear  Int                   @default(2026)
+  entryType      String                @default("REGULAR")
+  emergencyName  String?
+  emergencyPhone String?
+  emergencyRelation String?
+  bloodGroup     String?
+  photoStorageKey String?
+  consentAt      DateTime?
+  enrollmentYear Int
+  status         String                @default("REGISTERED")
+  collegeId      String
+  college        College               @relation(fields: [collegeId], references: [id], onDelete: Restrict)
+  departmentId   String
+  department     Department            @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  programId      String
+  program        Program               @relation(fields: [programId], references: [id], onDelete: Restrict)
+  userId         String?               @unique
+  user           User?                 @relation(fields: [userId], references: [id], onDelete: SetNull)
+  photos         Photo[]
+  idCards        IdCard[]
+  scans          ScanLog[]
+  replacements   ReplacementRequest[]
+  notifications  Notification[]
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  createdBy      String?
+  deletedAt      DateTime?
+
+  @@index([firstName, lastName])
+  @@index([lastName, firstName])
+  @@index([status, deletedAt])
+  @@index([collegeId, status, deletedAt])
+  @@index([departmentId, status, deletedAt])
+  @@index([programId, deletedAt])
+  @@index([studyYear, deletedAt])
+  @@index([admissionYear, deletedAt])
+  @@index([dateOfBirth, phone, deletedAt])
+  @@index([deletedAt])
+}
+
+model Photo {
+  id            String    @id @default(cuid())
+  studentId     String
+  student       Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  uploadedById  String?
+  uploadedBy    User?     @relation("PhotoUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+  reviewedById  String?
+  reviewedBy    User?     @relation("PhotoReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  storageKey    String
+  originalName  String
+  mimeType      String
+  sizeBytes     Int
+  version       Int       @default(1)
+  status        String    @default("PENDING_REVIEW")
+  reviewReason  String?
+  reviewedAt    DateTime?
+  isApproved    Boolean   @default(false)
+  approvedAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  createdBy     String?
+  deletedAt     DateTime?
+
+  @@index([studentId, version])
+  @@index([status, createdAt])
+  @@index([uploadedById])
+  @@index([reviewedById])
+  @@index([deletedAt])
+}
+
+model IdCard {
+  id                   String                @id @default(cuid())
+  cardNumber           String                @unique
+  studentId            String
+  student              Student               @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  status               String                @default("PENDING")
+  verificationRandomId String?               @unique
+  verificationTokenHash String?              @unique
+  verificationTokenIssuedAt DateTime?
+  printBatchId         String?
+  printedAt            DateTime?
+  collectedAt          DateTime?
+  issuedAt             DateTime?
+  expiresAt            DateTime?
+  revokedAt            DateTime?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  createdBy            String?
+  deletedAt            DateTime?
+  events               IdCardEvent[]
+  scans                ScanLog[]
+  replacementRequests  ReplacementRequest[]
+
+  @@index([studentId, status, deletedAt])
+  @@index([status, createdAt])
+  @@index([expiresAt])
+  @@index([deletedAt])
+}
+
+model IdCardEvent {
+  id          String   @id @default(cuid())
+  idCardId    String
+  idCard      IdCard   @relation(fields: [idCardId], references: [id], onDelete: Cascade)
+  eventType   String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  createdBy   String?
+  deletedAt   DateTime?
+
+  @@index([idCardId, createdAt])
+  @@index([eventType, createdAt])
+  @@index([deletedAt])
+}
+
+model VerificationToken {
+  id         String    @id @default(cuid())
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  identifier String
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  createdBy  String?
+  deletedAt  DateTime?
+
+  @@index([identifier, expiresAt])
+  @@index([userId])
+  @@index([deletedAt])
+}
+
+model ScanLog {
+  id            String   @id @default(cuid())
+  idCardId      String?
+  idCard        IdCard?  @relation(fields: [idCardId], references: [id], onDelete: SetNull)
+  studentId     String?
+  student       Student? @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  scannedById   String?
+  scannedBy     User?    @relation("ScanOperator", fields: [scannedById], references: [id], onDelete: SetNull)
+  result        String
+  ipAddress     String?
+  ipAddressHash String?
+  userAgent     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  createdBy     String?
+  deletedAt     DateTime?
+
+  @@index([idCardId, createdAt])
+  @@index([studentId, createdAt])
+  @@index([scannedById, createdAt])
+  @@index([result, createdAt])
+  @@index([deletedAt])
+}
+
+model ReplacementRequest {
+  id             String   @id @default(cuid())
+  studentId      String
+  student        Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  idCardId       String?
+  idCard         IdCard?  @relation(fields: [idCardId], references: [id], onDelete: SetNull)
+  requestType    String   @default("LOST")
+  documentStorageKey String?
+  reviewNote     String?
+  requestedById  String?
+  requestedBy    User?    @relation("ReplacementRequester", fields: [requestedById], references: [id], onDelete: SetNull)
+  reviewedById   String?
+  reviewedBy     User?    @relation("ReplacementReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reason         String
+  status         String   @default("PENDING")
+  reviewedAt     DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  createdBy      String?
+  deletedAt      DateTime?
+
+  @@index([studentId, status])
+  @@index([status, createdAt])
+  @@index([requestedById])
+  @@index([reviewedById])
+  @@index([deletedAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  targetType String?
+  targetId   String?
+  details    String?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  createdBy  String?
+  deletedAt  DateTime?
+
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+  @@index([targetType, targetId])
+  @@index([deletedAt])
+}
+
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String?
+  deletedAt DateTime?
+
+  @@index([deletedAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  studentId String?
+  student   Student?  @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  title     String
+  message   String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdBy String?
+  deletedAt DateTime?
+
+  @@index([userId, readAt, createdAt])
+  @@index([studentId, createdAt])
+  @@index([deletedAt])
+}
+
+model AuthSession {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  lastSeenAt DateTime @default(now())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdBy String?
+  deletedAt DateTime?
+
+  @@index([userId, expiresAt, revokedAt])
+  @@index([expiresAt])
+  @@index([deletedAt])
+}

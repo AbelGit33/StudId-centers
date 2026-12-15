@@ -1,0 +1,46 @@
+# Render Blueprint for INU ID.
+#
+# SQLite and private photos/documents live on a persistent disk, so this
+# blueprint uses a paid Render web service. A free service cannot keep data
+# across deploys and does not support disks.
+#
+# First deploy: this file seeds the full academic catalogue plus the demo
+# accounts documented in README.md. Before using real student data, set
+# ALLOW_DEMO_SEED=false and configure INITIAL_ADMIN_EMAIL/PASSWORD in the
+# Render dashboard (see "Production hardening" in README.md).
+services:
+  - type: web
+    name: inu-id
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: npm ci --include=dev && npm run db:generate && npm run build
+    startCommand: npm run start:render
+    healthCheckPath: /api/health
+    disk:
+      name: inu-id-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: DATABASE_URL
+        value: file:/var/data/inu-id.db
+      - key: PHOTO_STORAGE_DRIVER
+        value: local
+      - key: PHOTO_STORAGE_DIR
+        value: /var/data/private-photos
+      - key: PRIVATE_DOCUMENTS_DIR
+        value: /var/data/private-documents
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: VERIFICATION_SECRET
+        generateValue: true
+      - key: PHOTO_SIGNING_SECRET
+        generateValue: true
+      - key: TRUSTED_PROXY_IPS
+        value: "*"
+      - key: ALLOW_DEMO_SEED
+        value: "true"
