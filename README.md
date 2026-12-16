@@ -340,10 +340,12 @@ All API responses are `no-store`; verification routes also disable caching expli
 |---|---|
 | `No Super Admin account exists` during boot | Set `INITIAL_ADMIN_EMAIL`/`INITIAL_ADMIN_PASSWORD`, or enable `ALLOW_DEMO_SEED` for a demo deployment. |
 | `/api/health` returns `503` | Check `DATABASE_URL`, that `/var/data` is mounted, and the deploy logs for migration errors. |
+| Prisma says `the URL must start with the protocol file:` | The project uses SQLite. Set `DATABASE_URL=file:./dev.db` locally or `file:/var/data/inu-id.db` on Render. A `mysql://`, TiDB, or `postgres://` URL requires migrating the Prisma schema and migrations first. |
+| Photo uploads fail after changing storage | Use `PHOTO_STORAGE_DRIVER=local` locally, or set every S3/R2 variable and a private bucket for `s3`. |
 | Data disappears after a redeploy | The disk is missing or the database/photos are outside `/var/data`. Free services cannot persist data. |
 | `PHOTO_SIGNING_SECRET or a 32-character AUTH_SECRET is required` | Set `AUTH_SECRET` (and preferably `PHOTO_SIGNING_SECRET`) in the environment. |
 | Login POST returns `403` | Check `TRUSTED_PROXY_IPS` and that the browser origin matches the deployed host. On Render, keep `TRUSTED_PROXY_IPS=*`. |
-| Password-reset email never arrives | Configure `SMTP_HOST` and related values; without SMTP the link is logged server-side only. |
+| Password-reset email never arrives | Configure `SMTP_HOST` and related values. In production, without `SMTP_HOST` or `SMS_WEBHOOK_URL`, reset requests return `503`; reset URLs are never logged. |
 | QR verification reports tampered/expired | The `VERIFICATION_SECRET` changed or the token is older than its expiry. Reissue the card token. |
 | `next start` warns about standalone output | Unset `BUILD_STANDALONE` for local/Render production; only the Docker build should set it. |
 | Build is slow or runs out of memory | The blueprint uses the smallest paid instance. Upgrade the plan or trim dependencies. |
